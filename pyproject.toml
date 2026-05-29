@@ -1,0 +1,30 @@
+[project]
+name = "chocolate-factory"
+version = "0.1.0"
+description = "Jogo educativo de simulação isométrica 8-bit da produção de cacau a chocolate (pygame)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Projeto Fábrica de Chocolate" }]
+dependencies = [
+    "pygame-ce>=2.5.0",
+]
+
+# Comando para rodar o jogo:  uv run chocolate-factory
+[project.scripts]
+chocolate-factory = "chocolate_factory.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chocolate_factory"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
